@@ -20,7 +20,7 @@ h1{font-size:34px;font-weight:800;line-height:1.05}
 .spine,.today{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:72px;padding:12px 20px;background:var(--c);color:var(--i);text-align:start;overflow:hidden}.spine+.spine{margin-top:3px}
 .spine::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--know);background:#fff;opacity:.2;transition:width .5s}.spine b{position:relative;font-size:24px;font-weight:800;font-stretch:78%;line-height:1.1}.spine span{position:relative;font-weight:700;white-space:nowrap}
 .today{background:#17132b;color:#fff;min-height:88px}.today b{display:block;font-size:26px;font-weight:800;font-stretch:80%;line-height:1.1}.today .round{background:#ffb545;color:#17132b}
-.empty{padding:30px 20px;display:grid;gap:16px;justify-items:start;max-width:34em}.empty p{font-size:20px}.copy{padding:34px 20px 0}.copy .pill{min-height:46px;font-size:16px}.copy p{margin-bottom:10px;color:var(--soft)}
+.empty{padding:30px 20px;display:grid;gap:16px;justify-items:start;max-width:34em}.empty p{font-size:20px}.copy{padding:34px 20px 0}.copy .pill{min-height:46px;font-size:16px}a.pill{color:inherit;text-decoration:none}.copy p{margin-bottom:10px;color:var(--soft)}
 @media(min-width:720px){.spine,.today{border-radius:14px}}
 
 /* Add a song */

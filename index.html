@@ -1,17 +1,32 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#e8e6f2">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Eng Songs">
-<meta name="description" content="Learn English songs by heart: sing, understand, remember."><title>Eng Songs</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="assets/icons/icon-192.png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/app.css">
-<script defer src="assets/lookup.js"></script><script defer src="assets/learn.js"></script><script defer src="assets/store.js"></script><script defer src="assets/player.js"></script><script defer src="assets/app.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e4572e">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fun apps">
+<meta name="description" content="Small apps Hamada made for fun."><title>Hamada apps for fun</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="home/icon-192.png"><link rel="apple-touch-icon" href="home/apple-touch-icon.png">
+<style>
+@font-face{font-family:Bricolage;src:url(songs/assets/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html{background:#e8e6f2;-webkit-text-size-adjust:100%}
+body{min-height:100dvh;padding-bottom:calc(32px + env(safe-area-inset-bottom));color:#17132b;font:500 18px/1.35 Bricolage,system-ui,sans-serif}
+h1{font-size:clamp(60px,19vw,132px);font-weight:800;font-stretch:78%;line-height:1}
+h1 span{display:block;padding:.06em max(20px,calc(50vw - 480px)) .14em}h1 span+span{margin-top:3px}
+h1 span:nth-child(1){padding-top:calc(.16em + env(safe-area-inset-top));background:#e4572e;color:#2b0d06}h1 span:nth-child(2){background:#ffb545;color:#2e1a00}h1 span:nth-child(3){background:#b9cb86;color:#1f2b14}
+nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(400px,100%),1fr));gap:12px;width:min(1000px,100%);margin:0 auto;padding:24px 12px 0}
+a{display:flex;align-items:center;gap:18px;padding:8px;border-radius:32px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a img{flex:none;width:112px;height:112px;border-radius:26px;transition:transform .15s}a:active img{transform:scale(.95)}
+a span{text-wrap:balance}a b{display:block;font-size:34px;font-weight:800;font-stretch:80%;line-height:1.05}
+a:focus-visible{outline:3px solid #17132b;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){a img{transition:none}}
+</style>
 </head>
 <body>
-<main id="page"></main>
-<dialog id="sheet"></dialog>
-<p id="toast" role="status" aria-live="polite" hidden></p>
+<h1><span>Hamada</span><span>apps</span><span>for fun</span></h1>
+<!-- A new app: one more line here. -->
+<nav aria-label="Apps">
+<a href="songs/"><img src="songs/assets/icons/icon-192.png" alt="" width="112" height="112"><span><b>Eng Songs</b>Learn English songs by heart</span></a>
+</nav>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
 </html>

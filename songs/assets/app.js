@@ -33,7 +33,7 @@
             const order = name => Lookup.plain(name).replace(/^the /, ''), artists = new Map(); for (const song of songs) { const k = order(song.artist); if (!artists.has(k)) artists.set(k, []); artists.get(k).push(song); }
             for (const k of [...artists.keys()].sort()) { const list = artists.get(k).sort((a, b) => order(a.title).localeCompare(order(b.title))); box.append(el('h2', { className: 'artist', textContent: list[0].artist || 'Other songs' }), ...list.map(song => { const know = Learn.percent(song), b = dress(el('button', { type: 'button', className: 'spine', on: () => go(`/song/${song.id}/sing`) }, el('b', { textContent: song.title }), el('span', { textContent: `${know}%`, 'aria-label': `${know}% by heart` })), song); b.style.setProperty('--know', `${know}%`); return b; })); }
         }
-        box.append(el('div', { className: 'copy' }, el('p', { textContent: 'Songs stay on this device. Use a copy to move them to another one.' }), el('div', { className: 'row' }, songs.length > 0 && pill('Save a copy', saveCopy), fileButton('Open a copy', '.json,application/json', openCopy))));
+        box.append(el('div', { className: 'copy' }, el('p', { textContent: 'Songs stay on this device. Use a copy to move them to another one.' }), el('div', { className: 'row' }, songs.length > 0 && pill('Save a copy', saveCopy), fileButton('Open a copy', '.json,application/json', openCopy), el('a', { className: 'pill', href: '../', textContent: 'Hamada apps for fun' }))));
         page.replaceChildren(box);
     }
     function streak() { const days = new Set(Store.data.days); let at = Learn.day(), n = 0; if (!days.has(at)) at--; while (days.has(at)) { n++; at--; } return n; }

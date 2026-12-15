@@ -1,4 +1,4 @@
-const assert = require('node:assert/strict'), L = require('../assets/lookup.js'), M = require('../assets/learn.js'), rnd = (s => () => (s = s * 16807 % 2147483647) / 2147483647)(7);
+const assert = require('node:assert/strict'), L = require('../songs/assets/lookup.js'), M = require('../songs/assets/learn.js'), rnd = (s => () => (s = s * 16807 % 2147483647) / 2147483647)(7);
 assert.equal(L.videoId('https://youtu.be/abcdefghijk?si=1'), 'abcdefghijk'); assert.equal(L.videoId('https://www.youtube.com/watch?list=x&v=abcdefghijk'), 'abcdefghijk'); assert.equal(L.videoId('https://music.youtube.com/watch?v=abc_efg-ijk&feature=share'), 'abc_efg-ijk'); assert.equal(L.videoId('hello'), null);
 for (const [title, channel, artist, song] of [
     ['Adele - Hello (Official Music Video)', 'AdeleVEVO', 'Adele', 'Hello'], ['Queen – Bohemian Rhapsody (Official Video Remastered)', 'Queen Official', 'Queen', 'Bohemian Rhapsody'], ['Someone Like You', 'Adele - Topic', 'Adele', 'Someone Like You'],
