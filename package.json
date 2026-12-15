@@ -1,0 +1,1 @@
+{"name":"eng-songs","private":true,"scripts":{"build":"node scripts/build.cjs","test":"node tests/unit.cjs && node tests/browser.cjs"}}
