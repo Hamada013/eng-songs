@@ -1,10 +1,10 @@
-/* Eng Songs: shelf → one song (sing, meaning, remember, quiz) and two minutes a day. */
+/* Eng Songs: shelf → one song (sing, remember, quiz) and two minutes a day. */
 (() => {
     'use strict';
     const $ = (s, host = document) => host.querySelector(s), page = $('#page'), sheet = $('#sheet');
     const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
     const ICON = { back: svg('<path d="m14 6-6 6 6 6"/>'), next: svg('<path d="m10 6 6 6-6 6"/>'), plus: svg('<path d="M12 5v14M5 12h14"/>'), close: svg('<path d="m6 6 12 12M18 6 6 18"/>'), more: svg('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.500"/>'), play: svg('<path d="M8 5v14l11-7z" fill="currentColor"/>'), pause: svg('<path d="M8.500 6v12M15.500 6v12" stroke-width="4"/>'), loop: svg('<path d="M19 12a7 7 0 1 1-2-5l2 2M19 4v5h-5"/>'), ok: svg('<path d="m5 12 5 5 9-11"/>'), no: svg('<path d="M12 6v8M12 18h.01"/>'), wait: svg('<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>'),
-        sing: svg('<path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>'), meaning: svg('<path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12.500h5"/>'), remember: svg('<path d="M3 12c3-4.500 6-6 9-6s6 1.500 9 6c-3 4.500-6 6-9 6s-6-1.500-9-6z"/><circle cx="12" cy="12" r="2.500"/>'), quiz: svg('<path d="m5 12 5 5 9-11"/>') };
+        sing: svg('<path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>'), remember: svg('<path d="M3 12c3-4.500 6-6 9-6s6 1.500 9 6c-3 4.500-6 6-9 6s-6-1.500-9-6z"/><circle cx="12" cy="12" r="2.500"/>'), quiz: svg('<path d="m5 12 5 5 9-11"/>') };
     const el = (tag, props = {}, ...kids) => { const node = document.createElement(tag); for (const [k, v] of Object.entries(props)) if (v != null) k === 'html' ? node.innerHTML = v : k === 'on' ? node.onclick = v : k in node && k !== 'list' ? node[k] = v : node.setAttribute(k, v); node.append(...kids.flat().filter(kid => kid != null && kid !== false)); return node; };
     const round = (label, icon, on, extra = '') => el('button', { type: 'button', className: `round ${extra}`, 'aria-label': label, title: label, html: icon, on }), pill = (text, on, main) => el('button', { type: 'button', className: `pill${main ? ' main' : ''}`, textContent: text, on });
     let toastTimer; const toast = text => { const box = $('#toast'); box.textContent = text; box.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { box.hidden = true; }, 2800); };
@@ -14,32 +14,39 @@
     const go = path => { location.hash = path; };
 
     // ---- Pages: #/  #/add  #/today  #/song/<id>/<tab> ----
-    let leave = null;
+    let leave = null; const tabOf = tab => ['sing', 'remember', 'quiz'].includes(tab) ? tab : 'sing';
     function route() {
         const [, name, id, tab] = location.hash.split('/'), song = name === 'song' && Store.find(id); if (sheet.open) sheet.close();
-        if (song && open?.song === song) { showTab(['sing', 'meaning', 'remember', 'quiz'].includes(tab) ? tab : 'sing'); return; }
+        if (song && open?.song === song) { showTab(tabOf(tab)); return; }
         leave?.(); leave = null; scrollTo(0, 0);
         if (song) openSong(song, tab); else if (name === 'add') addPage(); else if (name === 'today') todayPage(); else shelf();
     }
     addEventListener('hashchange', route);
 
-    // ---- Shelf ----
+    // ---- Shelf: today's practice, the last song, then the others ----
+    const opened = song => song.opened || Date.parse(song.added) || 0;
+    /** The video's own picture on the song's colour; without internet the colour and a note stay. */
+    const cover = song => { const image = el('img', { src: `https://i.ytimg.com/vi/${song.video}/mqdefault.jpg`, alt: '', decoding: 'async' }); image.onerror = () => image.remove(); return el('span', { className: 'cover', html: ICON.sing }, image); };
+    function songCard(song, last) {
+        const know = Learn.percent(song), meter = el('span', { className: 'meter' }, el('i')); meter.firstChild.style.width = `${know}%`;
+        return dress(el('button', { type: 'button', className: `card${last ? ' last' : ''}`, on: () => go(`/song/${song.id}/sing`) }, cover(song), el('span', { className: 'about' }, last && el('span', { className: 'again', textContent: 'Keep singing' }), el('b', { textContent: song.title }), song.artist && el('span', { className: 'by', textContent: song.artist }), el('span', { className: 'know' }, meter, el('span', { textContent: `${know}%`, 'aria-label': `${know}% by heart` })))), song);
+    }
+    function week() {
+        const today = Learn.day(), days = new Set(Store.data.days), list = Array.from({ length: 7 }, (_, n) => today - 6 + n), count = list.filter(at => days.has(at)).length;
+        return el('span', { className: 'week', role: 'img', 'aria-label': `Practised ${count} of the last 7 days` }, list.map(at => el('span', { className: `${days.has(at) ? 'did' : ''}${at === today ? ' now' : ''}` }, el('i', { html: days.has(at) ? ICON.ok : '' }), 'SMTWTFS'[(at + 4) % 7])));
+    }
     function shelf() {
-        wear(null); document.title = 'Eng Songs'; const songs = Store.data.songs, box = el('div', { className: 'shelf' }, el('div', { className: 'top' }, el('h1', { textContent: 'My songs' }), round('Add a song', ICON.plus, () => go('/add'))));
-        if (!songs.length) box.append(el('div', { className: 'empty' }, el('p', { textContent: 'Paste the YouTube link of a song you love. The artist, the year and the lyrics come by themselves.' }), pill('Add my first song', () => go('/add'), true)));
+        wear(null); document.title = 'Eng Songs'; const songs = [...Store.data.songs].sort((a, b) => opened(b) - opened(a)), box = el('div', { className: 'shelf' }, el('div', { className: 'top' }, el('h1', { textContent: 'My songs' }), songs.length > 0 && round('Add a song', ICON.plus, () => go('/add'))));
+        if (!songs.length) box.append(el('div', { className: 'empty' }, el('img', { src: 'assets/icons/icon-192.png', alt: '', width: 132, height: 132 }), el('h2', { textContent: 'Learn a song you love by heart' }), el('p', { textContent: 'Paste its YouTube link. The name and the lyrics come by themselves.' }), pill('Add my first song', () => go('/add'), true)));
         else {
             const due = songs.reduce((n, song) => n + Learn.dueLines(song).length, 0), done = Store.data.days.includes(Learn.day()), n = streak();
-            box.append(el('button', { type: 'button', className: 'today', on: () => go('/today') }, el('span', {}, el('b', { textContent: 'Daily 2 minutes' }), done ? `Done today${n > 1 ? `, ${n} days in a row` : ''}` : due ? `${due} ${due === 1 ? 'line' : 'lines'} to bring back` : 'New lines to learn'), el('span', { className: 'round', html: done ? ICON.ok : ICON.play })));
-            const order = name => Lookup.plain(name).replace(/^the /, ''), artists = new Map(); for (const song of songs) { const k = order(song.artist); if (!artists.has(k)) artists.set(k, []); artists.get(k).push(song); }
-            for (const k of [...artists.keys()].sort()) { const list = artists.get(k).sort((a, b) => order(a.title).localeCompare(order(b.title))); box.append(el('h2', { className: 'artist', textContent: list[0].artist || 'Other songs' }), ...list.map(song => { const know = Learn.percent(song), b = dress(el('button', { type: 'button', className: 'spine', on: () => go(`/song/${song.id}/sing`) }, el('b', { textContent: song.title }), el('span', { textContent: `${know}%`, 'aria-label': `${know}% by heart` })), song); b.style.setProperty('--know', `${know}%`); return b; })); }
+            box.append(el('button', { type: 'button', className: 'today', on: () => go('/today') }, el('span', {}, el('b', { textContent: 'Daily 2 minutes' }), done ? `Done today${n > 1 ? `, ${n} days in a row` : ''}` : due ? `${due} ${due === 1 ? 'line' : 'lines'} to bring back` : 'New lines to learn'), el('span', { className: 'round', html: done ? ICON.ok : ICON.play }), week()), songCard(songs[0], true));
+            if (songs.length > 1) box.append(el('h2', { className: 'others', textContent: 'Other songs' }), el('div', { className: 'cards' }, songs.slice(1).map(song => songCard(song))));
         }
-        box.append(el('div', { className: 'copy' }, el('p', { textContent: 'Songs stay on this device. Use a copy to move them to another one.' }), el('div', { className: 'row' }, songs.length > 0 && pill('Save a copy', saveCopy), fileButton('Open a copy', '.json,application/json', openCopy), el('a', { className: 'pill', href: '../', textContent: 'Hamada apps for fun' }))));
         page.replaceChildren(box);
     }
     function streak() { const days = new Set(Store.data.days); let at = Learn.day(), n = 0; if (!days.has(at)) at--; while (days.has(at)) { n++; at--; } return n; }
     const fileButton = (text, accept, take) => { const input = el('input', { type: 'file', accept }); input.onchange = async () => { const file = input.files[0]; input.value = ''; if (file) take(await file.text()); }; return el('label', { className: 'pill file' }, text, input); };
-    function saveCopy() { const link = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(Store.data)], { type: 'application/json' })), download: `eng-songs-${new Date().toISOString().slice(0, 10)}.json` }); link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 5000); }
-    function openCopy(text) { let copy = null; try { copy = JSON.parse(text); } catch {} const n = Store.merge(copy); toast(n < 0 ? 'This file is not an Eng Songs copy.' : n ? `${n} ${n === 1 ? 'song' : 'songs'} added.` : 'Everything in the copy is already here.'); shelf(); }
 
     // ---- Add a song ----
     function addPage() {
@@ -70,7 +77,7 @@
         }
         function keep() {
             const id = `s${Date.now().toString(36)}`, { lines, breaks, timed } = draft.words;
-            Store.add({ id, video: draft.video, title: draft.title, artist: draft.artist || '', year: draft.year || '', palette: draft.palette ?? 5, lines, breaks, timed, offset: 0, checked: false, meaning: {}, words: {}, memory: {}, added: new Date().toISOString() }); save(); go(`/song/${id}/sing`);
+            Store.add({ id, video: draft.video, title: draft.title, artist: draft.artist || '', year: draft.year || '', palette: draft.palette ?? 5, lines, breaks, timed, offset: 0, checked: false, memory: {}, added: new Date().toISOString() }); save(); go(`/song/${id}/sing`);
         }
     }
     function lyricTools(take) {
@@ -82,10 +89,10 @@
     let open = null; // { song, player, tab, timer, at (line), loop, speed, game }
     const SPEEDS = [1, .75, .5];
     function openSong(song, tab) {
-        wear(song); document.title = song.title; const panel = el('div', { className: 'panel' }), video = el('div', { className: 'video' }, el('div'), el('div', { className: 'note', hidden: true })), tabs = el('nav', { className: 'tabs', 'aria-label': 'Song' }, ['Sing', 'Meaning', 'Remember', 'Quiz'].map(name => { const b = el('button', { type: 'button', html: ICON[name.toLowerCase()], on: () => location.replace(`#/song/${song.id}/${name.toLowerCase()}`) }, el('span', { textContent: name })); b.dataset.tab = name.toLowerCase(); return b; }));
+        song.opened = Date.now(); save(); wear(song); document.title = song.title; const panel = el('div', { className: 'panel' }), video = el('div', { className: 'video' }, el('div'), el('div', { className: 'note', hidden: true })), tabs = el('nav', { className: 'tabs', 'aria-label': 'Song' }, ['Sing', 'Remember', 'Quiz'].map(name => { const b = el('button', { type: 'button', html: ICON[name.toLowerCase()], on: () => location.replace(`#/song/${song.id}/${name.toLowerCase()}`) }, el('span', { textContent: name })); b.dataset.tab = name.toLowerCase(); return b; }));
         open = { song, player: null, panel, video, tab: null, at: -1, loop: null, speed: 1, game: null, state: 'idle' };
         page.replaceChildren(el('div', { className: 'song' }, el('header', { className: 'head' }, round('My songs', ICON.back, () => go('/')), el('div', {}, el('b', { textContent: song.title }), el('span', { textContent: [song.artist, song.year].filter(Boolean).join(', ') })), round('Song settings', ICON.more, settings)), video, panel, tabs));
-        const mine = open; leave = () => { clearInterval(mine.timer); mine.player?.destroy(); mine.gone = true; open = null; }; mine.timer = setInterval(tick, 60); startVideo(); showTab(tab || 'sing'); fetchMeaning(song);
+        const mine = open; leave = () => { clearInterval(mine.timer); mine.player?.destroy(); mine.gone = true; open = null; }; mine.timer = setInterval(tick, 60); startVideo(); showTab(tabOf(tab));
     }
     async function startVideo() {
         const mine = open, note = $('.note', mine.video), say = (text, button) => { note.replaceChildren(el('p', { textContent: text }), ...(button ? [button] : [])); note.hidden = false; }; say('The video is coming…');
@@ -98,7 +105,7 @@
     const lineAt = t => { let at = -1; open.song.lines.forEach((line, i) => { if (line.t <= t + .05) at = i; }); return at; };
     function showTab(tab) {
         if (open.tab === tab) return; if (open.tab) open.player?.pause(); open.tab = tab; open.game = null; open.loop = null; document.querySelectorAll('.tabs button').forEach(b => b.dataset.tab === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-        open.video.hidden = tab !== 'sing'; open.panel.scrollTop = 0; ({ sing: singTab, meaning: meaningTab, remember: rememberTab, quiz: quizTab })[tab]();
+        open.video.hidden = tab !== 'sing'; open.panel.scrollTop = 0; ({ sing: singTab, remember: rememberTab, quiz: quizTab })[tab]();
     }
     function tick() {
         if (!open?.player) return; if (open.game?.tick) { open.game.tick(songTime()); return; }
@@ -137,34 +144,7 @@
         open.panel.replaceChildren(el('div', { className: 'learn' }, view, el('div', { className: 'row center' }, back, now))); paint();
     }
 
-    // ---- Meaning ----
     const partsOf = song => song.breaks.map((from, n) => [from, song.breaks[n + 1] ?? song.lines.length]);
-    async function fetchMeaning(song) { if (Object.keys(song.meaning).length) return; try { const answer = await fetch(`meanings/${song.video}.json`); if (answer.ok && useMeaning(song, await answer.json()) && open?.song === song && open.tab === 'meaning') meaningTab(); } catch {} }
-    /** { parts: [{ part: 1 or at: seconds, en, ar }], words: { word: { en, ar } } } */
-    function useMeaning(song, told) {
-        const text = value => typeof value === 'string' ? value.trim().slice(0, 1200) : ''; let n = 0; if (!Array.isArray(told?.parts)) return 0;
-        for (const part of told.parts) { const at = Number.isFinite(part.at) ? partsOf(song).filter(([from]) => song.lines[from].t <= part.at + .5).at(-1)?.[0] : song.breaks[part.part - 1]; if (at == null || !text(part.en) && !text(part.ar)) continue; song.meaning[at] = { en: text(part.en) || text(part.ar), ar: text(part.ar) || text(part.en) }; n++; }
-        for (const [w, m] of Object.entries(told.words || {})) if (m && typeof m === 'object') song.words[Learn.bare(w)] = { en: text(m.en), ar: text(m.ar) };
-        if (n) save(); return n;
-    }
-    function meaningTab() {
-        const { song } = open, prefs = Store.data.prefs, ar = prefs.lang === 'ar', told = Object.keys(song.meaning).length, language = told > 0 && el('div', { className: 'lang' }, ['en', 'ar'].map(code => { const b = pill(code === 'en' ? 'English' : 'عربي', () => { prefs.lang = code; save(); const top = open.panel.scrollTop; meaningTab(); open.panel.scrollTop = top; }); b.setAttribute('aria-pressed', (code === 'ar') === ar); return b; }));
-        const none = !told && el('div', { className: 'none' }, el('p', { textContent: 'No meaning for this song yet. Copy the question, send it to Claude, then paste the answer here.' }), el('div', { className: 'row' }, pill('Copy the question', copyQuestion, true), pill('Paste the answer', pasteAnswer)));
-        open.panel.replaceChildren(el('div', { className: 'read' }, language, none, el('p', { textContent: 'Tap any word to see what it means.', style: 'padding-top:8px' }), ...partsOf(song).map(([from, to]) => { const m = song.meaning[from]; return el('section', { className: 'part' }, ...song.lines.slice(from, to).map(line => el('p', {}, ...line.text.split(' ').flatMap(w => { const known = song.words[Learn.bare(w)], node = el(known ? 'button' : 'span', { className: 'w', textContent: w, on: () => word(w) }); if (known) node.type = 'button'; return [node, ' ']; }))), m && el('p', { className: 'say', lang: ar ? 'ar' : 'en', textContent: ar ? m.ar : m.en })); })));
-    }
-    async function copyQuestion() {
-        const { song } = open, text = `I am learning English (my first language is Arabic) with the song "${song.title}" by ${song.artist}. For each numbered part below, explain in your own simple words what it means: "en" in easy English, "ar" in clear Arabic, 1 to 3 sentences each, including feelings, slang and hidden meaning. Then explain up to 15 difficult words or expressions (single words). Do not repeat the lyrics. Answer only with JSON, exactly like this:\n{"parts":[{"part":1,"en":"…","ar":"…"}],"words":{"word":{"en":"…","ar":"…"}}}\n\n` + partsOf(song).map(([from, to], n) => `Part ${n + 1}:\n${song.lines.slice(from, to).map(line => line.text).join('\n')}`).join('\n\n');
-        try { await navigator.clipboard.writeText(text); toast('Copied. Paste it to Claude.'); } catch { show('Copy this question', el('textarea', { value: text, readOnly: true })); }
-    }
-    function pasteAnswer() {
-        const { song } = open, box = el('textarea', { 'aria-label': 'Answer' }); show('Paste the answer', box, el('div', { className: 'row' }, pill('Use it', () => { let told = null; try { told = JSON.parse(box.value.slice(box.value.indexOf('{'), box.value.lastIndexOf('}') + 1)); } catch {} if (!useMeaning(song, told)) { toast('I could not read this answer. Copy all of it, from { to }.'); return; } sheet.close(); toast('The meaning is added.'); if (open?.tab === 'meaning') meaningTab(); }, true))); box.focus();
-    }
-    async function word(raw) {
-        const { song } = open, w = Learn.bare(raw); if (!w) return; const known = song.words[w], en = el('p', { textContent: known?.en || 'Looking…' }), ar = el('p', { lang: 'ar', textContent: known?.ar || '' }); show(w, en, ar); if (known?.en && known.ar) return;
-        const [dictionary, arabic] = await Promise.allSettled([known?.en ? null : fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(w)}`).then(a => a.ok ? a.json() : null), fetch(`https://api.mymemory.translated.net/get?${new URLSearchParams({ q: w, langpair: 'en|ar' })}`).then(a => a.ok ? a.json() : null)]);
-        const senses = dictionary.value?.[0]?.meanings?.slice(0, 3).map(m => `${m.partOfSpeech}: ${m.definitions[0].definition}`), right = arabic.value?.responseStatus === 200 ? arabic.value.responseData.translatedText : '';
-        if (!known?.en) en.replaceChildren(...(senses?.length ? senses.map(text => el('span', { textContent: text, style: 'display:block;margin-bottom:6px' })) : ['No meaning found for this word.'])); if (!known?.ar && /[؀-ۿ]/.test(right)) ar.textContent = right;
-    }
 
     // ---- Remember: hide words, or finish the line with the music ----
     function rememberTab(mode = 'hide', part = 0) {
@@ -230,7 +210,7 @@
         const again = () => { const id = song.id, tab = open.tab; leave(); leave = null; sheet.close(); openSong(Store.find(id), tab); }, bin = pill('Delete this song', () => { if (!bin.dataset.sure) { bin.dataset.sure = 1; bin.textContent = 'Press again to delete it and its memory'; return; } Store.remove(song.id); sheet.close(); go('/'); });
         show('Song settings', song.timed && el('div', { className: 'row' }, pill('Match words to music', () => { song.checked = false; save(); sheet.close(); open.tab = null; showTab('sing'); location.replace(`#/song/${song.id}/sing`); })), song.timed && el('hr'), name('title', 'Song'), name('artist', 'Artist'), name('year', 'Year'), el('hr'),
             el('label', {}, 'Another video of this song', link), el('div', { className: 'row' }, pill('Change the video', () => { const id = Lookup.videoId(link.value); if (!id) { toast('This is not a YouTube link.'); return; } song.video = id; song.checked = false; song.offset = 0; save(); again(); })), el('hr'),
-            el('details', {}, el('summary', { textContent: 'Other lyrics', style: 'min-height:44px;font-weight:700;cursor:pointer' }), lyricTools(words => { Object.assign(song, words, { meaning: {}, offset: 0, checked: false }); save(); again(); })), el('hr'), el('div', { className: 'row' }, bin));
+            el('details', {}, el('summary', { textContent: 'Other lyrics', style: 'min-height:44px;font-weight:700;cursor:pointer' }), lyricTools(words => { Object.assign(song, words, { offset: 0, checked: false }); save(); again(); })), el('hr'), el('div', { className: 'row' }, bin));
     }
 
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

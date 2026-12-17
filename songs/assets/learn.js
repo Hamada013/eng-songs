@@ -36,14 +36,10 @@
         for (const w of SPARE) if (wrong.length < 2 && !here.has(w) && !wrong.includes(w)) wrong.push(w);
         return ask(song, line.key, 'word', 'Which word is missing?', words.map((w, i) => i === choice[1] ? w.replace(/[\p{L}\p{N}'’]+(?:-[\p{L}\p{N}'’]+)*/u, '_____') : w).join(' '), choice[0], wrong, random);
     }
-    function meaning(song, random) {
-        const told = song.breaks.filter(at => song.meaning?.[at]?.en); if (told.length < 3) return null; const at = pick(told, random), wrong = mix(told.filter(other => song.meaning[other].en !== song.meaning[at].en), random).slice(0, 2);
-        return wrong.length < 2 ? null : ask(song, key(song.lines[at].text), 'meaning', 'What does this part mean?', song.lines.slice(at, at + 2).map(line => line.text).join(' / '), song.meaning[at].en, wrong.map(other => song.meaning[other].en), random);
-    }
     const question = (song, line, n, random) => (n % 2 ? word(song, line, random) : next(song, line, random)) || word(song, line, random);
     const weakest = (song, random) => mix(lines(song), random).sort((a, b) => box(song, a.key) - box(song, b.key));
-    /** One round about one song: its weakest lines, and one question about the meaning. */
-    function quiz(song, count = 8, random = Math.random) { const list = weakest(song, random).slice(0, count).map((line, n) => question(song, line, n, random)), about = meaning(song, random); if (about) list.splice(Math.min(3, list.length), list.length >= count ? 1 : 0, about); return list; }
+    /** One round about one song: its weakest lines. */
+    function quiz(song, count = 8, random = Math.random) { return weakest(song, random).slice(0, count).map((line, n) => question(song, line, n, random)); }
     const dueLines = (song, today = day()) => lines(song).filter(line => song.memory?.[line.key] && song.memory[line.key].due <= today);
     /** Two minutes a day: the lines that are due, the most forgotten first; then new lines. The songs take turns. */
     function daily(songs, count = 14, today = day(), random = Math.random) {
