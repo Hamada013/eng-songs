@@ -15,30 +15,38 @@
     async function create(host, song, on) {
         const YT = await load(); if (!host.isConnected) return null;
         const slot = document.createElement('div'); host.replaceChildren(slot);
-        let player, seen = 0, at = 0, rate = 1, playing = false, dead = false, isReady = false, wanted = false;
+        let player, seen = 0, at = 0, rate = 1, playing = false, dead = false, isReady = false, wanted = false, jump = null, first = null, begun = false;
         const ready = new Promise((resolve, reject) => {
             player = new YT.Player(slot, {
                 host: 'https://www.youtube-nocookie.com', videoId: song.video, width: '100%', height: '100%',
                 playerVars: { playsinline: 1, rel: 0, start: Math.floor(song.start || 0), iv_load_policy: 3 },
                 events: {
-                    onReady: () => { const frame = player.getIframe?.(); if (frame) frame.title = song.title; isReady = true; resolve(); if (wanted) player.playVideo(); },
-                    onStateChange: event => { if (dead) return; const was = playing; playing = event.data === 1; seen = player.getCurrentTime?.() || 0; at = performance.now(); if (was !== playing || event.data === 0) on.state?.(event.data === 0 ? 'ended' : playing ? 'playing' : 'paused'); },
+                    onReady: () => { const frame = player.getIframe?.(); if (frame) frame.title = song.title; isReady = true; resolve(); if (wanted) self.play(); },
+                    onStateChange: event => { if (dead) return; const was = playing; playing = event.data === 1; begun ||= playing; seen = player.getCurrentTime?.() || 0; at = performance.now(); if (was !== playing || event.data === 0) on.state?.(event.data === 0 ? 'ended' : playing ? 'playing' : 'paused'); },
                     onPlaybackRateChange: event => { rate = event.data || 1; on.rate?.(rate); },
                     onError: event => { on.error?.(event.data); reject(Error('video ' + event.data)); }
                 }
             });
         });
         ready.catch(() => {});
-        return {
+        const self = {
             ready,
-            time() { const now = player.getCurrentTime?.() || 0; if (Math.abs(now - seen) > .001) { seen = now; at = performance.now(); } return playing ? seen + Math.min(.6, (performance.now() - at) / 1000) * rate : now; },
+            time() {
+                const now = player.getCurrentTime?.() || 0;
+                // Just after a jump YouTube still reports the old place for a moment.
+                if (jump) { if (performance.now() < jump.until && Math.abs(now - jump.from) < 1.2 && Math.abs(now - jump.from) < Math.abs(now - jump.to)) return jump.to; jump = null; }
+                if (Math.abs(now - seen) > .001) { seen = now; at = performance.now(); } return playing ? seen + Math.min(.6, (performance.now() - at) / 1000) * rate : now; },
             duration: () => player.getDuration?.() || 0, playing: () => playing,
             // A tap before the video is ready is remembered (slow connections).
-            play() { if (isReady) player.playVideo(); else wanted = true; }, pause() { wanted = false; if (isReady) player.pauseVideo(); },
-            seek(t) { player.seekTo?.(Math.max(0, t), true); seen = t; at = performance.now(); },
+            play() { if (!isReady) wanted = true; else if (!begun && first != null) { player.loadVideoById({ videoId: song.video, startSeconds: first }); first = null; } else player.playVideo(); }, pause() { wanted = false; if (isReady) player.pauseVideo(); },
+            seek(t) { t = Math.max(0, t); if (!begun) { first = t; return; } // the first start goes straight to its place
+                const from = player.getCurrentTime?.() || 0; jump = Math.abs(from - t) > .3 ? { from, to: t, until: performance.now() + 4000 } : null; player.seekTo?.(t, true); seen = t; at = performance.now(); },
             speed(value) { rate = value; player.setPlaybackRate?.(value); },
+            // The voice goes away while the time runs on, so you can sing alone in time.
+            quiet(on) { if (on) player.mute?.(); else player.unMute?.(); },
             destroy() { dead = true; playing = false; try { player.destroy(); } catch {} }
         };
+        return self;
     }
     root.SongPlayer = { create };
 })(globalThis);

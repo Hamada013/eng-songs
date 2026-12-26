@@ -1,0 +1,645 @@
+# icon | words that show it. Icons are Phosphor duotone; names with + are drawn by us in the same style (own-icons.txt).
+heart | heart hearts love loves loved loving lovin lover lovers beloved adore romance dear darling valentine
+heartbeat | feel feels feeling feelings felt heartbeat alive life live lives living lived pulse survive
+heart-break | break breaks breaking broke broken heartbreak heartbroken ruin ruined
+moon-stars | night nights tonight midnight evening nightfall
+moon | moon moonlight
+cloud-moon | dream dreams dreaming dreamed dreamer dreamers
+sun | sun sunshine sunlight sunny shine shines shining shone summer summertime
+sun-horizon | morning mornings sunrise dawn sunset sundown day days daylight daytime
+circle-half | dark darkness shadow shadows shade
+star | star stars starlight superstar
+shooting-star | wish wishes wished hope hopes hoping comet miracle miracles
+meteor | meteor
+sparkle | beautiful lovely pretty perfect beauty gorgeous glitter
+magic-wand | wand spell spells
+cloud | cloud clouds cloudy grey gray
+cloud-fog | fog mist haze smoke
+cloud-rain | rain rains raining rainy raindrops
+cloud-lightning | storm storms stormy thunder
+lightning | lightning electric energy spark sparks
+snowflake | snow snowing cold colder ice icy freeze freezing frozen winter wintertime
+wind | wind winds windy breeze blow blows blowing blew air
+tornado | tornado hurricane chaos
+rainbow | rainbow rainbows
+drop | tear tears drop drops blood bleed bleeds bleeding water waters
+umbrella | umbrella
+waves | sea seas ocean oceans wave waves tide flood underwater
++river | river rivers stream
+mountains | mountain mountains hill hills valley
+road-horizon | road roads path way ways highway street streets avenue lane
+signpost | sign signs direction choose chose chosen choice
+map-trifold | map journey travel travelled
+map-pin | place here where
+compass | compass lost lose losing guide
+buildings | city cities town downtown
+bridge | bridge bridges
+castle-turret | castle castles palace kingdom tower
+island | island islands
+tree-palm | beach shore coast paradise
+campfire | camp campfire
+fire | fire fires burn burns burning burned flame flames ash ashes blaze
+thermometer-hot | hot heat fever warm warmer warmth
+cactus | desert
+tree | tree trees wood
+tree-evergreen | forest woods jungle wild christmas
+leaf | leaf leaves autumn november october september
+plant | grass grow growing grew grown seed seeds root roots
+grains | field fields harvest
+flower-tulip | flower flowers rose roses bloom blossom spring springtime garden
+flower-lotus | peace calm lotus soul spirit
+house | home house houses homes hotel cabin
+door-open | door doors open opened opening
+door | gate close closed closing shut
++window | window windows
+bed | bed beds bedroom pillow
++sleep | sleep sleeping sleeps asleep slept lullaby
+alarm | wake waking woke awake wakes
+armchair | chair chairs seat
++sit | sit sits sitting sat
++mirror | mirror mirrors reflection
+wall | wall walls
+key | key keys unlock
+lock | prison jail cage lock locked secret secrets
+link | chain chains chained
+link-break | free freedom unchain
+stairs | stairs step steps stairway
+elevator | floor
+eye | eye eyes
+eyes | see sees saw seen look looks looking looked watch watching watched view stare
+eye-closed | blind blinded hide hiding hidden
+eye-slash | invisible disappear disappeared fade fades fading
+hand | hand hands finger fingers
+hand-grabbing | catch caught take takes took taken taking grab
+hand-heart | thank thanks thankful give gives gave given giving share offer mercy
+hand-tap | touch touched touching skin
+hand-waving | hello hi hey goodbye bye farewell
+hand-pointing | point there
+hand-fist | fight fights fighting fought strong stronger strength power powerful
+barbell | carry carried carrying lift heavy weight
+hand-palm | stop stops stopped stopping
+prohibit | never without nobody none
+empty | nothing empty hollow
+infinity | forever always eternity eternal endless
+hands-praying | believe believes believed faith pray prayer prayers praying god lord amen holy
+church | church heaven
+hands-clapping | clap applause
+handshake | friend friends promise promised deal
++arms | hold holds holding held hug hugs embrace arm arms
+ear | hear hears heard hearing listen listening listened ear ears
++lips | kiss kisses kissed kissing lips lip mouth
+smiley-blank | face faces
+smiley | happy happiness glad joy smile smiles smiled smiling cheer
++laugh | laugh laughs laughed laughter laughing
+smiley-sad | miss misses missed missing sad sadness sorrow misery miserable blues sorry regret
++cry | cry cries cried crying weep weeping sob
+smiley-angry | angry anger mad rage furious hate hates hated hating
+smiley-nervous | fear fears afraid fright frighten terrified
++shock | surprise surprised amazing amazed wow wonderful
+smiley-wink | wink joke jokes funny silly
+smiley-melting | tired weary exhausted shy
+smiley-x-eyes | dizzy numb dead die dies died dying death
+megaphone | scream screaming shout shouting yell
+spiral | crazy insane confused confusion
+mask-happy | pretend pretending mask act fake
+mask-sad | drama
++devil | devil devils demon demons evil wicked hell
++angel | angel angels
+ghost | ghost ghosts haunted haunt
+skull | skull bones bone
++grave | grave buried bury
+bandaids | hurt hurts hurting pain ache wound wounds scar scars heal
+thermometer | sick
+brain | wise wisdom think thinks thinking thought thoughts mind head
+clock-counter-clockwise | remember memory memories yesterday past ago before remind reminds reminder
+arrow-counter-clockwise | back return returned again
+eraser | forget forgot forgotten erase
+question | guess question questions why wonder ask asks asked asking
+lightbulb | answer answers light lights lighting idea know knew known understand bright brighter
++candle | candle candles
+lamp | lamp
+compass-rose | north south east west
+clock | time times clock hour hours minute minutes anytime
+timer | second seconds moment moments
+calendar-dot | now today
+hourglass | wait waits waiting waited patient late slow slowly
+calendar-blank | week weeks month year years sunday monday tuesday wednesday thursday friday saturday
+person-simple | man men guy boy boys son alone lonely lonesome
++woman | woman women lady girl girls daughter
+baby | baby babe babies child children
++parent | mother mama mamma mom mommy mum father papa daddy dad
+users-three | family people everybody everyone crowd
+user | somebody someone anybody anyone stranger
+users | brother brothers sister sisters both together
+person-arms-spread | proud
+person-simple-walk | walk walks walking walked
+person-simple-run | run runs running ran runaway chase
+person-simple-hike | climb climbing climbed
+person-simple-swim | swim swimming swam
+person-simple-throw | throw throwing threw thrown toss
++dance | dance dances danced dancing dancer
++jump | jump jumping jumped leap
++fall | fall falls falling fell fallen
+person-simple-tai-chi | poise graceful
+person-simple-ski | ski
+footprints | barefoot foot feet follow follows followed following footsteps footprints
+sign-out | go goes going gone went leave leaving
+sign-in | come comes came coming arrive enter
+arrow-fat-up | up high higher highest above rise rising
+arrow-fat-down | down below under low lower
+arrows-left-right | between
+arrow-u-up-right | turn turns turned turning
+arrows-out | far away distance
+arrows-in | near closer beside
+path | wander wandering roam
+crown | king kings prince queen queens princess crown royal
+shield | brave courage bold safe protect guard shield
+sword | sword war battle enemy
+target | goal
+bomb | bomb explode
+trophy | win wins winner won champion victory
+flag | flag country
+medal | hero heroes medal
+music-notes | song songs music melody tune
+microphone-stage | sing sings singing sang sung singer choir
+waveform | voice voices sound sounds echo
+metronome | beat beats rhythm tempo
+guitar | guitar string strings
+piano-keys | piano
+bell-ringing | bell bells ringing rang
+headphones | headphones
+radio | radio
+vinyl-record | record records
+speaker-high | loud louder noise
+speaker-slash | quiet quietly silence silent hush still whisper whispers whispered
+disco-ball | disco club
+confetti | party parties celebrate celebration birthday
+chat-circle-dots | say says said saying tell tells told talk talks talking speak spoke
+phone | call calls called calling phone telephone
+envelope-simple | letter letters mail message
+pencil-simple | write writes writing wrote written draw
+book-open | read reading book books story stories
+image | picture pictures photo photograph photographs
+film-slate | movie movies film scene
+television | television tv
+magnifying-glass | search searching find finding found seek
+lifebuoy | help helps helped save saved saving saves rescue drown drowning drowned
+gift | gift gifts present
+money | money rich dollar dollars pay price buy
+coins | gold golden silver poor
++gem | diamond diamonds jewel
++ring | ring rings marry married wedding wife husband bride
+watch | watches
+globe-hemisphere-west | world worlds earth
+planet | space universe galaxy planet
+rocket-launch | rocket
+airplane-tilt | plane airplane aeroplane jet
+bird | bird birds nightingale fly flies flying flew sky skies
+feather | feather feathers wing wings
+butterfly | butterfly butterflies change changes changed changing
+sailboat | ship ships sail sailing sailed boat boats
+anchor | stay stays stayed staying anchor harbor
+car-profile | car cars drive drives driving drove driven ride riding
+train | train trains railway station
+bus | bus
+bicycle | bicycle bike
+motorcycle | motorcycle
+steering-wheel | wheel control
+suitcase | suitcase pack packed baggage
+tent | tent
+horse | horse horses
+dog | dog dogs
+cat | cat cats kitty
+fish | fish
+rabbit | rabbit
+paw-print | animal animals beast wolf lion lions tiger
+bug | bug
+cow | cow
+plus | more
+gavel | judge judgement crime guilty
+siren | police alarm trouble
+first-aid-kit | doctor hospital medicine
+graduation-cap | school teacher learn learned lesson teach taught teaching
+briefcase | work working worked job
+hammer | build built make makes made making
+wrench | fix fixed
+puzzle-piece | puzzle piece pieces
+game-controller | game games
+soccer-ball | ball
+dice-five | chance luck lucky dice gamble play plays playing played
+cards | cards card
+balloon | balloon balloons
+dress | dress dressed gown
+t-shirt | shirt clothes wear wearing wore
+high-heel | heels
+sneaker | shoe shoes boots
+baseball-cap | hat cap
+coat-hanger | coat jacket
+sunglasses | glasses sunglasses cool
+wine | wine drink drinks drinking drank drunk glass
+beer-stein | beer whiskey bar
+coffee | coffee tea cup
+fork-knife | eat eating ate hungry food dinner breakfast
+bread | bread
+cake | cake
+ice-cream | sweet sweeter sugar honey candy sweetheart
+cherries | cherry cherries strawberry strawberries fruit
+orange-slice | lemon lemons orange
+cigarette | cigarette cigarettes
+trash | throwaway waste wasted
+warning | wrong bad worse worst mistake mistakes
+thumbs-up | good better best alright right
+check-circle | true truth yes sure
+x-circle | lie lies lied lying false
+scales | fair
+equals | same equal
+arrow-fat-right | next onward
+arrows-split | apart separate divided goodbyes
+magnet | want wants wanted wanna desire attraction pull pulling pulled
+broom | clean sweep
+baby-carriage | born birth
+detective | thief steal stole stolen
+robot | robot machine
+number-circle-one | one once only
+number-circle-two | two twice
+number-circle-three | three
+number-circle-four | four
+number-circle-five | five
+number-circle-seven | seven
+number-circle-nine | nine
+stack | hundred hundreds thousand thousands million many all every everything
+arrows-out-cardinal | giant great wide
+arrows-in-cardinal | small little tiny
+seal-check | new brand
+hourglass-low | old older end ends ending ended last
+flag-checkered | finish finished over
+play | start starts started begin begins beginning
+fast-forward | fast faster hurry quick quickly rush
+=c8102e | red scarlet
+=2f6fed | blue
+=2e9e5b | green
+=ffffff | white
+=111111 | black
+=f06ba8 | pink
+=f5d90a | yellow
+=8b4fd8 | purple violet
+# ---- More common words. The same icon may come again; endings -s, -ed, -ing are found by themselves. ----
+smiley-nervous | nervous anxious panic worry worries worried horror nightmare nightmares terror threat threatened
+smiley-meh | bored boring bore whatever ordinary normal usual
+smiley-melting | melt lazy
+smiley-angry | jealous jealousy bitter annoy cruel temper rude
+smiley-sad | disappointed upset ashamed shame guilt pity unhappy depressed pathetic suffer suffering
+smiley | nice friendly pleased enjoy pleasure excited excitement cheerful delight fun merry pleasant charming
+smiley-wink | kid kidding flirt tease trick tricks prank
+smiley-blank | cheek cheeks expression
+smiley-x-eyes | faint unconscious
++laugh | comedy hilarious giggle chuckle
++cry | mourn grief
++shock | shock shocked shocking unbelievable incredible suddenly sudden
+heart-half | half incomplete
+heart-break | divorce crack crash crush crushed shatter shattered betray betrayed wreck
+heartbeat | emotion emotions emotional passion nerve nerves chest vein veins
+wind | breathing breathless lungs
+bomb | explosion blast bang boom destroy destroyed destruction disaster
+skull | kill killer murder murdered murderer poison poisoned victim deadly fatal
+bone | skeleton
++grave | funeral cemetery
+crosshair | shoot shoots shooting shot shots gun guns bullet bullets weapon weapons hunt hunter hunting trigger sniper
+hand-fist | attack revolution rebel riot resist violence violent
+boxing-glove | hit hits hitting punch kick kicked beaten
+sword | soldier soldiers army warrior knight military
+medal | honor honour glory
+person-arms-spread | pride confidence confident
+scales | law laws lawyer legal court balance
+gavel | blame blamed sentence trial jury punish punishment
+detective | spy mystery mysterious suspect clue robber robbery criminal
+fingerprint | identity evidence trace proof prove proved
+siren | emergency alert cop cops sheriff arrest arrested
+ambulance | ambulance
+warning | problem problems fault warn warned beware error serious seriously
+warning-circle | important importance matter matters urgent
+first-aid-kit | cure medical treatment injury injured
+pill | pill pills drug drugs
+needle | needle sew stitch stitches thread
+stethoscope | nurse surgery healthy health
+virus | virus disease infection
+tooth | tooth teeth bite bites bitten
+brain | intelligence intelligent smart clever genius imagine imagined imagination mental theory
+lightbulb | solution solve solved realize realise discover discovered discovery brilliant electricity
+student | student students
+chalkboard-teacher | explain explanation instruction
+graduation-cap | university college class study studied education teach taught teaching
+exam | test tests exam
+books | library
+book-bookmark | bible novel poem poems poet poetry chapter
+newspaper | news newspaper headline headlines article journalist
+scroll | history legend legends tale tales myth ancient
+paper-plane-tilt | send sends sent sending deliver
+package | package box boxes bring brings bringing brought
+mailbox | mailbox address post
+envelope-open | invite invited invitation
+link-break | escape escaped liberty release released independent
+bird | dove eagle raven crow blackbird flight
+airplane-tilt | pilot airport
+airplane-landing | land landed landing
+parachute | parachute
+footprints | track tracks trail heel toe toes
+arrow-bend-up-right | move moves moved moving movement shift
+arrows-clockwise | around round circle circles cycle
+repeat | repeat repeated
+spiral | spin spinning spun twist twisted whirl mess messed messy
+sign-in | inside into within entrance appear appeared
+sign-out | left exit outside
+trend-up | success successful improve improved progress increase
+trend-down | fail failed failing failure decrease
+clock-countdown | soon almost ready countdown nearly
+clock-afternoon | noon afternoon
+calendar-check | plan plans appointment schedule date dates
+calendar-star | holiday holidays weekend event festival vacation
+calendar-plus | tomorrow future someday eventually later
+number-circle-one | first single
+number-circle-two | double
+number-circle-three | third
+number-circle-four | fourth
+number-circle-five | fifth
+number-circle-six | six sixth
+number-circle-eight | eight
+number-circle-zero | zero
+coins | cent cents penny copper fortune
+treasure-chest | treasure pirate
+bank | bank
+credit-card | credit debt
+wallet | wallet
+shopping-bag | shop shopping bought sell sells selling sold sale
+storefront | store market business
+tag | cost costs cheap expensive
+receipt | bill bills tax
+hand-coins | owe borrow lend loan
+handshake | agree agreed agreement partner partners trust trusted swear swore sworn oath
+users | couple pair meet meets met meeting company
+users-three | team group gang crew folks society public community neighbor neighbors audience member
+identification-card | name names named title
+gender-female | female
+gender-male | male
++woman | girlfriend madam madame aunt actress
+person-simple | boyfriend dude gentleman gentlemen sir mister fellow lad bro
++parent | parent parents grandma grandpa grandmother grandfather uncle
+baby | kids infant childhood
+user | human humans person
+eyes | notice noticed gaze staring stared witness
+binoculars | explore distant
+magnifying-glass | check checked detail details investigate examine inspect
+question | reason reasons doubt doubts curious unknown
+spray-bottle | perfume scent smell smells
+egg | egg eggs
+cheese | cheese
+cookie | cookie cookies
+carrot | carrot vegetable
+pepper | pepper spice spicy
+pizza | pizza
+hamburger | burger sandwich
+popcorn | popcorn
+bowl-food | meal rice bowl plate lunch delicious
+bowl-steam | soup
+cooking-pot | cook cooks cooking cooked boil
+chef-hat | chef
+knife | knife knives blade blades cut cuts cutting stab sharp razor
+scissors | scissors
+jar | jar
+champagne | champagne
+cheers | toast cheers
+martini | cocktail gin
+brandy | rum vodka tequila brandy
+pint-glass | milk juice
+beer-bottle | bottle bottles alcohol
++apple | apple apples
+grains | wheat corn
+farm | farm village countryside
+piggy-bank | pig
+dog | puppy hound
+cat | kitten
+horse | pony
+butterfly | moth become becomes becoming became transform
+fish | shark whale fishing
+bug | bee bees spider ant insect
+paw-print | monkey bear rat fox elephant creature
+rabbit | bunny
++snake | snake snakes serpent venom
+clover | clover fortunate
+cactus | sand dry thorn thorns
+drop | wet pour poured liquid
+waves | float drift surf lake
+swimming-pool | pool
+lighthouse | lighthouse
+mountains | edge
+alien | alien aliens strange weird unusual different
+thermometer-cold | chill chills
+cloud-sun | weather
+snowflake | december january february
+sun | june july august
+road-horizon | route boulevard trip roadside
+traffic-signal | traffic
+gas-pump | gas gasoline fuel oil
+engine | engine motor
+truck | truck
+taxi | taxi cab
+van | van
+speedometer | speed
+garage | garage
+factory | factory industry
+building-apartment | apartment
+building-office | office boss
+house | roof ceiling porch household mansion shelter
+church | temple priest chapel
+cross | jesus christ cross christian crucify
+hands-praying | please beg begging begged bless blessed blessing saint religion worship hallelujah knee knees kneel honest
+yin-yang | harmony opposite
+sparkle | special unique awesome fantastic excellent magnificent wonderland pure
+star-four | glow glowing glows gleam bling
++gem | precious crystal worth value deserve
+crown | majesty ruler royalty throne
+lightning | strike struck shocker
+flashlight | flashlight
+fan | fan
+bathtub | bath bathroom
+shower | shower
+hand-soap | soap wash washed washing
+couch | couch sofa
+table | table desk
+rug | carpet rug
+oven | kitchen
+door | knock knocked knocking hallway
+door-open | doorway
++window | curtain curtains balcony
+bed | rest lay laid nap blanket sheets mattress
+paint-brush | paint painted painting art artist
+palette | color colors colour colours colorful
+pen-nib | pen ink signed signature
+camera | camera cameras photographer
+video-camera | video videos
+film-slate | director actor theater theatre
+cassette-tape | tape
+equalizer | bass
++drum | drum drums drummer
+music-notes | rhyme rhymes symphony orchestra chorus
+guitar | serenade strum
+poker-chip | bet bets casino gambler
+trophy | prize award
+target | focus center middle
+soccer-ball | football
+basketball | basketball
+baseball | baseball
+barbell | exercise gym muscle muscles hard harder difficult tough
+person-simple-bike | cycling
+person-simple-hike | try tries tried trying effort struggle adventure attempt
+flag-checkered | race final finally destination complete completed done
+list-checks | list order orders
+check | okay ok allow allowed permission
+check-circle | correct real reality truly honestly certain certainly sure surely exactly fact facts
+x-circle | deny denied
+prohibit | refuse refused forbid forbidden cannot impossible against
+minus | less minus
+plus | add extra another also
+hash | number numbers
+calculator | count counts counted counting
+stack | lot lots most whole plenty several full filled fill
+exclamation-mark | attention
+chat-circle-dots | conversation discuss mention statement language speech
+chats-circle | chat gossip argue argument debate
+megaphone | announce scream screaming loudly
+speaker-slash | mute speechless
+shield | security defend defense protection
+vault | vault
+keyhole | keyhole
+laptop | computer laptop
+device-mobile | mobile text texted
+wifi-high | signal connect connected connection internet
+link | bond tied tie ties attached
+lasso | rope
+push-pin | pin stick stuck
+magnet | tempt tempted temptation attract attractive
+puzzle-piece | part parts fit fits
+wrench | tool tools repair
+hammer | nail nails create created creation
+axe | axe
+shovel | dig dug digging
+ladder | ladder
+wall | brick bricks block border
+signpost | decide decided decision option chances
+arrows-split | difference
+swap | trade exchange switch swap replace
+shuffle | mix mixed random
+trash | garbage junk dump rubbish
+broom | dust dusty sweeping
+bandaids | damage damaged bruise bruises
+pause | pause
+hand-palm | quit quits enough halt surrender
+high-heel | sexy fashion
+dress | skirt
+hoodie | sweater
+belt | belt
+handbag | bag bags purse
+backpack | backpack
+cowboy-hat | cowboy
+atom | atom science scientist
+flask | experiment chemistry
+lifebuoy | support savior saviour assist
+briefcase | career professional
+gear | system
+flag | nation national
+globe-hemisphere-west | international global everywhere
+map-pin | somewhere anywhere area spot position location
+hourglass-low | age century decade
+plant | young youth younger teenage natural nature
+ghost | monster monsters vampire phantom
++devil | sin sins sinner villain
+hand-pointing | showed direct
+hand-grabbing | keep keeps keeping kept grab grip reach reached capture hang hanging hung
+hand-tap | press pressed push pushed pushing button
+hand-waving | welcome greet greeting
+hand-heart | forgive forgave forgiven forgiveness cares care caring generous grateful appreciate thankful
+hand | palm wrist fingertips
++arms | shoulder shoulders comfort squeeze
++lips | tongue taste throat
+hair-dryer | hair curls
+feather | soft softly tender gentle gently easy easily simple
+thumbs-up | approve accept accepted favorite favourite
+thumbs-down | awful terrible horrible ugly nasty disgusting dislike
+arrow-fat-down | sink sank sunk bottom deep deeper deeply depth
+arrow-fat-up | raise raised top upstairs tall
+ruler | size measure long longer length short
+arrows-in | tight
+fast-forward | immediately instantly speeding
+rewind | rewind reverse
+binoculars | horizon
+anchor | remain remains steady settle sailor
+magic-wand | witch fairy trickery spell spells
+mask-happy | costume
+mask-sad | tragedy tragic
++candle | candlelight
+bell-ringing | doorbell
+pencil-simple | drew drawn drawing diary
+microphone-stage | karaoke performance perform
+flower-tulip | petal petals lily daisy
+vinyl-record | album
+eye | sight vision blink
+clock | o'clock
+baseball-cap | helmet
+gift | santa
+bridge | across crossed crossing
+island | sunlit
+path | wandered winding
+seal-check | official
+hand-heart | kind kinder kindness
+list-bullets | kinds sort sorts rules rule
+scales | rights justice
+barbell | training trained trainer bearing
+eyes | showing shows shown show
+ticket | ticket tickets concert concerts
+boxing-glove | boxing boxer
+bowling-ball | bowling
+guitar | rock rocks rocking band bands roll rolling
+mountains | stone stones cliff rocky
+text-aa | spelling spelled spelt word words
+magic-wand | magic magical wizard spell spells
+smiley-nervous | scaring scare scared scares scary
+wind | sigh sighs sighing breathe breath
+battery-low | need needs needed needing needy
+buildings | building buildings
+note-pencil | note notes noted
+fork-knife | swallow swallowed restaurant restaurants
+thumbs-up | liked likes fine
+pants | leg legs jeans pants
+scroll | paper papers page pages
+money | cash
+gauge | pressure
+globe-hemisphere-west | america american english french german london paris york
+arrow-up | straight ahead forward front
+arrow-fat-left | behind
+person | stand standing stood
+target | mission aim target
+battery-charging | charge charged charging
+road-horizon | mile miles
+warning | careful dangerous danger
+steering-wheel | driver drivers
+microphone-stage | stage stages
+flag | state states
+check-square | vote votes voted
+copy | copy copies copied
+hamburger | fat meat
+bird | chicken chickens
+calendar-dots | busy
+arrows-out | large biggest bigger big huge
+mask-sad | fool fools fooled foolish stupid fooling
+swap | instead
+baby-carriage | pregnant
+person-arms-spread | himself herself myself yourself themselves ourselves self body bodies
+trash | dirty
+tree | park parks
+hand-coins | service
+circle-dashed | hole holes
+crown | master masters
+anchor | captain captains
+sock | socks sock
+file-text | report reports reported file files contract
+first-aid | accident accidents

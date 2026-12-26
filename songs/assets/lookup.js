@@ -14,7 +14,7 @@
         const back = plain(author) && plain(halves[1]).includes(plain(author)) && !plain(halves[0]).includes(plain(author));
         return back ? { artist: main(halves[1]), title: halves[0] } : { artist: main(halves[0]), title: halves[1].replace(/\s+(?:feat\.?|ft\.?)\s+.*$/i, '') };
     }
-    const json = async url => { const answer = await fetch(url, { signal: AbortSignal.timeout?.(12000) }); if (!answer.ok) throw Error(answer.status); return answer.json(); };
+    const json = async (url, wait = 12000) => { const answer = await fetch(url, { signal: AbortSignal.timeout?.(wait) }); if (!answer.ok) throw Error(answer.status); return answer.json(); };
     const same = (a, b) => { a = plain(a); b = plain(b); return !!a && !!b && (a === b || a.includes(b) || b.includes(a)); };
     async function video(id) { const link = encodeURIComponent(`https://www.youtube.com/watch?v=${id}`); const info = await json(`https://www.youtube.com/oembed?format=json&url=${link}`).catch(() => json(`https://noembed.com/embed?url=${link}`)); if (!info.title) throw Error('video'); return names(info.title, info.author_name); }
     async function facts({ artist, title }) {
@@ -25,9 +25,13 @@
         const best = list.find(song => plain(song.trackName) === plain(turned ? artist : title)) || list[0];
         return { artist: main(best.artistName), title: best.trackName.replace(/\s*[([](?:feat|with|remaster|\d{4}|live|album|single|radio)[^)\]]*[)\]]/gi, '').trim(), year: Math.min(...list.map(song => +String(song.releaseDate).slice(0, 4) || 9999)), art: best.artworkUrl100 || '', seconds: best.trackTimeMillis / 1000 };
     }
+    /** null: there are none. An error: the service did not answer, so trying again can help. */
     async function lyrics({ artist, title, seconds }) {
-        const api = 'https://lrclib.net/api/search?'; let list = await json(`${api}${new URLSearchParams({ track_name: title, artist_name: artist })}`);
-        if (!list.some(song => song.syncedLyrics)) list = list.concat(await json(`${api}${new URLSearchParams({ q: `${artist} ${title}` })}`).catch(() => []));
+        // The direct question is much faster than the search.
+        const exact = await json(`https://lrclib.net/api/get?${new URLSearchParams({ track_name: title, artist_name: artist, ...(seconds ? { duration: Math.round(seconds) } : {}) })}`, 8000).catch(() => null);
+        if (exact?.syncedLyrics && same(exact.artistName, artist) && same(exact.trackName, title)) return read(exact.syncedLyrics);
+        const api = 'https://lrclib.net/api/search?'; let list = await json(`${api}${new URLSearchParams({ track_name: title, artist_name: artist })}`, 30000);
+        if (!list.some(song => song.syncedLyrics)) list = list.concat(await json(`${api}${new URLSearchParams({ q: `${artist} ${title}` })}`, 30000).catch(() => []));
         list = list.filter(song => same(song.artistName, artist) && same(song.trackName, title) && (song.syncedLyrics || song.plainLyrics));
         const far = song => (song.syncedLyrics ? 0 : 1000) + (seconds ? Math.abs(song.duration - seconds) : 0), best = list.sort((a, b) => far(a) - far(b))[0];
         return best ? read(best.syncedLyrics || best.plainLyrics) : null;
@@ -62,10 +66,11 @@
     }
 
     // ---- Two colours for each song, from its cover: background, words, highlight, words on the highlight ----
+    // No yellow or amber anywhere: a yellow cover gets the stone set.
     const PALETTES = [
-        { hue: 352, set: ['#7c1f2b', '#ffe3d6', '#ffb28a', '#2b0a0f'] }, { hue: 20, set: ['#84360f', '#fff0dc', '#ffc46b', '#2d1204'] }, { hue: 46, set: ['#f4c542', '#2a2000', '#8c1c3c', '#ffffff'] }, { hue: 80, set: ['#c3d68c', '#1f2b14', '#7c2a08', '#ffffff'] },
-        { hue: 150, set: ['#1f5a45', '#e8f6d8', '#ffd166', '#12301f'] }, { hue: 192, set: ['#1f4e5f', '#ffe9c7', '#ffb545', '#17232b'] }, { hue: 205, set: ['#a9d3ee', '#0f2b40', '#8c2050', '#ffffff'] }, { hue: 226, set: ['#22408f', '#e6ecff', '#ffc857', '#141f45'] },
-        { hue: 266, set: ['#4a2c82', '#f0e6ff', '#ffb86b', '#1f1038'] }, { hue: 312, set: ['#6d1f56', '#ffe4f1', '#ffc06b', '#2c0a22'] }, { hue: 336, set: ['#f3b4c6', '#45102d', '#8f0f3a', '#ffffff'] }, { hue: null, set: ['#23273f', '#e9ecff', '#ff9f7a', '#23160f'] }
+        { hue: 352, set: ['#7c1f2b', '#ffe9ec', '#ffb3c0', '#2b0a0f'] }, { hue: 20, set: ['#7a2f1d', '#ffece6', '#ffb7a3', '#2d1008'] }, { hue: 46, set: ['#e3e1dc', '#26231f', '#8c1c3c', '#ffffff'] }, { hue: 80, set: ['#c3d68c', '#1f2b14', '#6b1f3a', '#ffffff'] },
+        { hue: 150, set: ['#1f5a45', '#e8f8ee', '#9ff0c0', '#0d2a1c'] }, { hue: 192, set: ['#1f4e5f', '#e6f6fb', '#8fe6f2', '#0c2730'] }, { hue: 205, set: ['#a9d3ee', '#0f2b40', '#8c2050', '#ffffff'] }, { hue: 226, set: ['#22408f', '#e6ecff', '#a9d2ff', '#0f1f4d'] },
+        { hue: 266, set: ['#4a2c82', '#f0e6ff', '#d9bcff', '#1f1038'] }, { hue: 312, set: ['#6d1f56', '#ffe4f1', '#ffb0dc', '#2c0a22'] }, { hue: 336, set: ['#f3b4c6', '#45102d', '#8f0f3a', '#ffffff'] }, { hue: null, set: ['#23273f', '#e9ecff', '#ffa9b8', '#2a1016'] }
     ];
     const nearest = hue => { let best = 0, gap = 999; PALETTES.forEach((p, i) => { if (p.hue == null) return; const d = Math.min(Math.abs(p.hue - hue), 360 - Math.abs(p.hue - hue)); if (d < gap) { gap = d; best = i; } }); return best; };
     const byName = text => [...plain(text)].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) >>> 0, 7) % PALETTES.length;
