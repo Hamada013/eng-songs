@@ -1,6 +1,11 @@
 # Hamada apps for fun
 
-The home page (`index.html`) shows each app's logo and opens it. A new app gets its own folder and one line in `index.html`.
+The home page (`index.html`) is for every fun app, now and later: it shows each app's logo and opens it. A new app gets:
+
+1. its own folder here, next to `songs/`, and one line in `index.html`;
+2. its 192 px logo in `FILES` in `sw.js`, so the home page shows it without internet;
+3. its folder in the `cp` line of `.github/workflows/pages.yml`, or it is never published.
+
 Live: https://hamada013.github.io/eng-songs/
 
 # Eng Songs (`songs/`)
